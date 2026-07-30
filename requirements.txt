@@ -1,0 +1,19 @@
+# XadrezIA - Dependências
+# Instalar com: pip install -r requirements.txt
+
+# ═══ Core ═══
+python-chess>=1.999
+numpy>=1.24
+
+# ═══ Deep Learning ═══
+tensorflow>=2.13
+keras>=3.0
+
+# ═══ Interface Gráfica ═══
+pygame>=2.5
+
+# ═══ Opcional: Jogar contra Stockfish ═══
+# Instale o Stockfish separadamente:
+#   Linux:   apt install stockfish
+#   macOS:   brew install stockfish
+#   Windows: https://stockfishchess.org/download/
