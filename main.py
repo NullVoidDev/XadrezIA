@@ -48,7 +48,7 @@ logger = logging.getLogger(__name__)
 # ═══════════════════════════════════════════════════════════════
 def train_mode(args):
     """Modo treinamento: IA vs IA sem interface gráfica."""
-    logger.info("🧠 Iniciando modo TREINAMENTO (%d jogos, %d simulações/jogada)",
+    logger.info("[TREINO] Iniciando (%d jogos, %d simulacoes/jogada)",
                  args.games, args.simulations)
 
     agent_white = DQNAgent("Ana")
@@ -125,7 +125,7 @@ def train_mode(args):
 
         # Log de progresso
         if episode % max(1, args.games // 20) == 0:
-            logger.info("📊 Episódio %d/%d | ε: %.3f/%.3f | Vencedor: %s",
+            logger.info("[PROGRESSO] Episodio %d/%d | epsilon: %.3f/%.3f | Vencedor: %s",
                          episode, args.games,
                          agent_white.get_epsilon(), agent_black.get_epsilon(),
                          game.winner or "?")
@@ -133,7 +133,7 @@ def train_mode(args):
     # Salvar modelos finais
     agent_white.save(ANA_MODEL_PATH)
     agent_black.save(PEDRO_MODEL_PATH)
-    logger.info("✅ Treinamento concluído! Modelos salvos em %s", ANA_MODEL_PATH)
+    logger.info("[OK] Treinamento concluido! Modelos em %s", ANA_MODEL_PATH)
 
 
 # ═══════════════════════════════════════════════════════════════
@@ -143,7 +143,7 @@ def watch_mode(args):
     """Modo assistir: IA vs IA com interface gráfica."""
     from src.gui import ChessGUI
 
-    logger.info("🎬 Modo ASSISTIR: IA vs IA (%d simulações)", args.simulations)
+    logger.info("[ASSISTIR] IA vs IA (%d simulacoes)", args.simulations)
 
     os.environ['SDL_VIDEO_CENTERED'] = '1'
 
@@ -240,7 +240,7 @@ def play_mode(args):
     ai_color = chess.BLACK if human_color == chess.WHITE else chess.WHITE
     color_name = "Brancas" if human_color == chess.WHITE else "Pretas"
 
-    logger.info("🎮 Modo JOGAR: Humano (%s) vs IA (%d simulações)",
+    logger.info("[JOGAR] Humano (%s) vs IA (%d simulacoes)",
                  color_name, args.simulations)
 
     os.environ['SDL_VIDEO_CENTERED'] = '1'
@@ -298,7 +298,7 @@ def play_mode(args):
                 except (ValueError, AttributeError):
                     pass
 
-            gui.draw(game.board, game, status_text=f"🎯 Sua vez ({color_name})")
+            gui.draw(game.board, game, status_text=f"[SUA VEZ] {color_name}")
             continue
 
         # ── IA ──

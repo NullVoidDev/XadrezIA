@@ -85,8 +85,8 @@ IS_WINDOWS = SYSTEM == 'Windows'
 
 def print_system_info():
     """Exibe informações do sistema para debug."""
-    print(f"⚙️  Sistema: {SYSTEM} ({platform.machine()})")
-    print(f"🐍 Python: {sys.version}")
-    print(f"📁 Projeto: {PROJECT_DIR}")
-    print(f"🖼️  Assets: {ASSETS_DIR}")
-    print(f"🧠 Modelos: {MODELS_DIR}")
+    print(f"[SISTEMA] {SYSTEM} ({platform.machine()})")
+    print(f"[PYTHON] {sys.version}")
+    print(f"[PROJETO] {PROJECT_DIR}")
+    print(f"[ASSETS] {ASSETS_DIR}")
+    print(f"[MODELOS] {MODELS_DIR}")
