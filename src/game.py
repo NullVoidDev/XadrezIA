@@ -219,7 +219,7 @@ class GameState:
                 self.points['white'] + max(1, 100 - self.white_move_count)
             )
             logger.info(
-                "🏆 %s venceu! Peças: %d, Movimentos: %d, Pontos: %.1f",
+                "[VITORIA] %s venceu! Pecas: %d, Movimentos: %d, Pontos: %.1f",
                 self.winner, white_pieces, self.white_move_count, self.winner_points,
             )
         elif result == '0-1':
@@ -228,7 +228,7 @@ class GameState:
                 self.points['black'] + max(1, 100 - self.black_move_count)
             )
             logger.info(
-                "🏆 %s venceu! Peças: %d, Movimentos: %d, Pontos: %.1f",
+                "[VITORIA] %s venceu! Pecas: %d, Movimentos: %d, Pontos: %.1f",
                 self.winner, black_pieces, self.black_move_count, self.winner_points,
             )
         else:
@@ -236,4 +236,4 @@ class GameState:
             self.winner_points = -50
             self.points['white'] -= 25
             self.points['black'] -= 25
-            logger.info("🤝 Empate!")
+            logger.info("[EMPATE] Jogo empatado!")

@@ -380,19 +380,19 @@ Exemplos:
         'evaluate': watch_mode,  # evaluate é igual a watch sem treino
     }
 
-    logger.info("♟️  XadrezIA iniciado (modo: %s)", args.mode)
+    logger.info("[XadrezIA] Iniciado (modo: %s)", args.mode)
     if args.mode == 'train':
-        logger.info("   Jogos: %d | Simulações: %d | Save a cada: %d",
+        logger.info("  Jogos: %d | Simulacoes: %d | Save a cada: %d",
                      args.games, args.simulations, args.save_interval)
     else:
-        logger.info("   Simulações: %d", args.simulations)
+        logger.info("  Simulacoes: %d", args.simulations)
 
     try:
         modes[args.mode](args)
     except KeyboardInterrupt:
-        logger.info("⏹️  Interrompido pelo usuário.")
+        logger.info("[XadrezIA] Interrompido pelo usuario.")
     except Exception as e:
-        logger.exception("❌ Erro fatal: %s", e)
+        logger.exception("[XadrezIA] Erro fatal: %s", e)
         sys.exit(1)
 
 

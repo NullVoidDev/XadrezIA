@@ -29,7 +29,7 @@ def load_piece_images() -> dict:
             img = pygame.transform.scale(img, (SQUARE_SIZE, SQUARE_SIZE))
             images[symbol] = img
         else:
-            logger.warning(f"⚠️  Imagem não encontrada: {path}")
+            logger.warning(f"[WARN] Imagem nao encontrada: {path}")
     return images
 
 
@@ -221,12 +221,12 @@ class ChessGUI:
         if self.human_color is not None:
             color_text = "Brancas" if self.human_color == chess.WHITE else "Pretas"
             label = self.font.render(
-                f"🎮 Você joga com as {color_text}  [ESC] Sair  [R] Resetar",
+                f"[HUMANO] Voce joga com as {color_text}  [ESC] Sair  [R] Resetar",
                 True, (200, 200, 200),
             )
         else:
             label = self.font.render(
-                "🤖 IA vs IA  [ESC] Sair  [R] Resetar  [ESPAÇO] Pausar",
+                "[IA] IA vs IA  [ESC] Sair  [R] Resetar  [ESPACO] Pausar",
                 True, (200, 200, 200),
             )
         self.screen.blit(label, (20, screen_height - INFO_PANEL_HEIGHT + 10))
@@ -239,7 +239,7 @@ class ChessGUI:
         # ── Vencedor ──
         if game_state and game_state.winner:
             win_text = self.font_title.render(
-                f"🏆 {game_state.winner} — {game_state.winner_points:.0f} pts",
+                f"[VITORIA] {game_state.winner} - {game_state.winner_points:.0f} pts",
                 True, (255, 215, 0),
             )
             win_rect = win_text.get_rect(center=(screen_width // 2, 25))

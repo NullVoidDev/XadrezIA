@@ -12,9 +12,8 @@ env/
 .vscode/
 .idea/
 
-# Model files (too large for git, download separately)
+# Legacy model format (use .keras)
 models/*.h5
-models/*.keras
 
 # Training logs
 training.log

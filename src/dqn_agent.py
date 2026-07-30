@@ -129,7 +129,7 @@ class DQNAgent:
         """Salva o modelo no formato .keras."""
         os.makedirs(os.path.dirname(filepath) or '.', exist_ok=True)
         self.model.save(filepath)
-        logger.info(f"💾 Modelo salvo: {filepath} (epsilon=%.4f)", self.epsilon)
+        logger.info(f"[SAVE] Modelo: {filepath} (epsilon=%.4f)", self.epsilon)
 
     def load(self, filepath: str):
         """Carrega o modelo. Tenta .keras primeiro, depois .h5 legado."""
@@ -140,7 +140,7 @@ class DQNAgent:
             actual_path = filepath
         elif os.path.exists(legacy_path):
             actual_path = legacy_path
-            logger.warning(f"⚠️  Usando formato legado .h5: {legacy_path}")
+            logger.warning(f"[WARN] Usando formato legado .h5: {legacy_path}")
 
         if actual_path and os.path.exists(actual_path):
             self.model = tf.keras.models.load_model(
@@ -159,10 +159,10 @@ class DQNAgent:
                 loss=custom_mse,
                 optimizer=tf.keras.optimizers.Adam(learning_rate=LEARNING_RATE),
             )
-            logger.info(f"✅ Modelo carregado: {actual_path}")
+            logger.info(f"[OK] Modelo: {actual_path}")
             return True
         else:
-            logger.info(f"🆕 Nenhum modelo encontrado em {filepath}, iniciando novo")
+            logger.info(f"[NEW] Nenhum modelo em {filepath}, iniciando novo")
             return False
 
     def get_epsilon(self) -> float:
